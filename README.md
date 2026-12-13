@@ -36,13 +36,13 @@ npm install
 npm run dev
 ```
 
-Write the finished site to `dist/`:
+Write the finished static site to `dist/`:
 
 ```
 npm run build
 ```
 
-The site title, description and every service setting live in `src/site.config.mjs`. Pages are `src/pages/*.astro`; the shared shell is `src/layouts/Base.astro`; styles, scripts and images sit in `public/assets/`. Blog posts are `src/pages/blog/<slug>.astro`, each wrapping `src/layouts/Post.astro`; `src/pages/blog/[...page].astro` pages them 6 at a time. For a site served under a path, set `base` in `astro.config.mjs`.
+Every service setting lives in `src/site.config.mjs`, with the site title and description, which no page shows until your own markup reads them. Pages are `src/pages/*.astro`, each setting its title and description in its `<Base>` tag; the shared shell is `src/layouts/Base.astro`; styles, scripts and images sit in `public/assets/`. Blog posts are `src/pages/blog/<slug>.astro`, each wrapping `src/layouts/Post.astro`; `src/pages/blog/[...page].astro` pages them 6 at a time. For a site served under a path, set `base` in `astro.config.mjs`.
 
 To deploy, connect the repo to Netlify: the included `netlify.toml` runs that same build and publishes `dist`. Any static host works the same way.
 
@@ -62,6 +62,8 @@ To deploy, connect the repo to Netlify: the included `netlify.toml` runs that sa
 - `/about/` About the farm
 - `/contact/` Write to the farm
 - `/blog/` Farm notes
+
+The pages show the email address support@dreamr.design: replace it with your own.
 
 ## Settings
 

@@ -6,6 +6,7 @@ import { url, postDate } from '../../lib/helpers.mjs';
 // Each post page beside this one, 6 to a list page: /blog/, then /blog/page/2/ and on
 export function getStaticPaths() {
   const POSTS_PER_PAGE = 6;
+  // A post file is named by its slug, as its route is, so only the folder and the extension come off
   const posts = Object.entries(import.meta.glob('./[a-z0-9]*.astro', { eager: true }))
     .map(([file, module]) => ({ ...module.post, url: `/blog/${file.slice(2, -'.astro'.length)}/` }))
     .sort((a, b) => b.date.localeCompare(a.date));
@@ -39,7 +40,7 @@ const { posts, prev, next } = Astro.props;
             <article class="post-card">
               <div class="packet">
                 <div class="packet__top"><span>Farm note</span><span class="reg" aria-hidden="true"></span></div>
-                <div class="packet__art"><img src={url('/assets/' + post.cover)} alt="" width="200" height="200" loading="lazy"></div>
+                <div class="packet__art"><img src={url('/assets/' + post.cover)} alt={post.alt} width="200" height="200" loading="lazy"></div>
                 <h2 class="packet__name"><a href={url(post.url)}>{post.title}</a></h2>
                 <p class="post-card__excerpt">{post.description}</p>
                 <p class="post-card__by"><span>Bramblecut Farm</span><span class="post-date">{postDate(post.date)}</span></p>
